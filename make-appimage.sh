@@ -3,17 +3,16 @@
 set -eu
 
 ARCH=$(uname -m)
-VERSION=$(pacman -Q sameboy | awk '{print $2; exit}') # example command to get version of application here
-export ARCH VERSION
+export ARCH
 export OUTPATH=./dist
 export ADD_HOOKS="self-updater.hook"
 export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|*$ARCH.AppImage.zsync"
-export ICON=/usr/share/icons/hicolor/256x256/apps/sameboy.png
+export ICON=/usr/share/pixmaps/sameboy.png
 export DESKTOP=/usr/share/applications/sameboy.desktop
 export DEPLOY_OPENGL=1
 
 # Deploy dependencies
-quick-sharun /usr/bin/sameboy /usr/share/games
+quick-sharun /usr/bin/sameboy /usr/share/sameboy
 
 # Additional changes can be done in between here
 
